@@ -4,7 +4,7 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
 export default defineConfig({
-  site: 'https://sanskar6000.github.io',
+  site: 'https://sanskaryerawar.com',
   integrations: [sitemap()],
   markdown: {
     remarkPlugins: [remarkMath],
