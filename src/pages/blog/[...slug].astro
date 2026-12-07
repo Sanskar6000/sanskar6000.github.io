@@ -1,0 +1,47 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SOCIALS } from '../../consts';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <article>
+    <header style="margin-bottom: 1.75rem;">
+      <h1>{post.data.title}</h1>
+      <div class="meta-line">
+        <time datetime={post.data.pubDate.toISOString()}>
+          {post.data.pubDate.toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+          })}
+        </time>
+        {post.data.readTime && <span>• {post.data.readTime}</span>}
+        {post.data.tags.length > 0 && (
+          <span>• {post.data.tags.join(', ')}</span>
+        )}
+      </div>
+    </header>
+
+    <Content />
+
+    <hr />
+
+    <p style="font-size: 0.92rem; color: var(--text-muted);">
+      Thanks for reading. If you found a bug or want to discuss AI infra, reach out on{' '}
+      <a href={SOCIALS.x} target="_blank" rel="noopener noreferrer">X / Twitter</a> or check out the code on{' '}
+      <a href={SOCIALS.github} target="_blank" rel="noopener noreferrer">GitHub</a>.
+    </p>
+  </article>
+</BaseLayout>

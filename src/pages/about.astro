@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SOCIALS } from '../consts';
+---
+
+<BaseLayout title="About" description="About Sanskar Yerawar — Software Engineer @ Intuit.">
+  <h1>About</h1>
+
+  <p>
+    Hi, I'm <strong>Sanskar Yerawar</strong> — a Software Engineer at <strong>Intuit</strong>.
+  </p>
+
+  <p>
+    I believe the fastest way to master AI engineering is <em>build to understand, write to clarify</em>. Instead of treating frameworks as black boxes, I'm building the core layers of modern AI systems from first principles—starting with reverse-mode autograd in NumPy and moving into Transformer internals, KV caching, inference serving, and fine-tuning pipelines.
+  </p>
+
+  <h2>Focus Areas</h2>
+  <ul>
+    <li><strong>Deep Learning Internals:</strong> Dynamic DAGs, backpropagation, vectorized tensor math, activations, and optimizers.</li>
+    <li><strong>AI Infrastructure:</strong> LLM inference mechanics (prefill vs. decode, KV caches, batching, serving latency &amp; throughput).</li>
+    <li><strong>Production Systems:</strong> Reliable backend engineering, evaluation harnesses, and reproducible verification.</li>
+  </ul>
+
+  <h2>Connect</h2>
+  <ul>
+    <li>GitHub: <a href={SOCIALS.github} target="_blank" rel="noopener noreferrer">@Sanskar6000</a></li>
+    <li>X / Twitter: <a href={SOCIALS.x} target="_blank" rel="noopener noreferrer">@Sanskar6000</a></li>
+    <li>LinkedIn: <a href={SOCIALS.linkedin} target="_blank" rel="noopener noreferrer">Sanskar Yerawar</a></li>
+    <li>Email: <a href={SOCIALS.email}>sanskaryerawar@gmail.com</a></li>
+  </ul>
+</BaseLayout>

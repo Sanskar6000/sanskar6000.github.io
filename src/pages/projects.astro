@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Projects" description="From-scratch AI systems and infrastructure projects.">
+  <h1>Projects</h1>
+  <p style="color: var(--text-muted); margin-bottom: 2rem;">
+    Building deep learning and AI infrastructure components from first principles to understand every abstraction layer.
+  </p>
+
+  <div class="project-grid">
+    <a
+      class="project-card"
+      href="https://github.com/Sanskar6000/autograd-engine"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <div class="project-card-header">
+        <span class="project-name">1. Autograd &amp; Neural Network Engine</span>
+        <span class="badge badge-done">shipped</span>
+      </div>
+      <p class="post-desc">
+        Reverse-mode automatic differentiation engine built from scratch in Python/NumPy: scalar DAG (Value), vectorized Tensor with _unbroadcast, matmul VJPs, Conv2d via im2col/col2im, ReLU, exact/tanh GELU, Momentum/Adam, and 44 tests verified against PyTorch's torch.autograd.gradcheck.
+      </p>
+      <div class="tag-row">
+        <span class="tag">Autograd</span>
+        <span class="tag">NumPy</span>
+        <span class="tag">im2col</span>
+        <span class="tag">gradcheck</span>
+      </div>
+    </a>
+
+    <div class="project-card" style="cursor: default;">
+      <div class="project-card-header">
+        <span class="project-name">2. Minimal Transformer &amp; KV Cache</span>
+        <span class="badge">in progress</span>
+      </div>
+      <p class="post-desc">
+        Decoder-only GPT built from scratch in PyTorch with explicit prefill/decode execution, KV-cache memory math, and bandwidth profiling.
+      </p>
+      <div class="tag-row">
+        <span class="tag">PyTorch</span>
+        <span class="tag">Transformers</span>
+        <span class="tag">KV Cache</span>
+      </div>
+    </div>
+
+    <div class="project-card" style="cursor: default;">
+      <div class="project-card-header">
+        <span class="project-name">3. Inference Serving &amp; LoRA Pipeline</span>
+        <span class="badge">planned</span>
+      </div>
+      <p class="post-desc">
+        Async FastAPI inference serving engine featuring continuous batching, prefix caching, QLoRA fine-tuning, and latency/throughput benchmarks in Docker.
+      </p>
+      <div class="tag-row">
+        <span class="tag">Inference Infra</span>
+        <span class="tag">FastAPI</span>
+        <span class="tag">LoRA / QLoRA</span>
+        <span class="tag">Docker</span>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

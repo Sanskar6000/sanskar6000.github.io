@@ -1,0 +1,94 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { AUTHOR_NAME, AUTHOR_TAGLINE, SOCIALS } from '../consts';
+
+const posts = (await getCollection('blog'))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout>
+  <section>
+    <h1>{AUTHOR_NAME}</h1>
+    <p style="color: var(--text-muted); font-size: 0.96rem; margin-bottom: 1.25rem;">
+      {AUTHOR_TAGLINE}
+    </p>
+    <p>
+      I'm a Software Engineer at <strong>Intuit</strong> exploring AI infrastructure and machine learning systems from first principles. I build components from scratch—reverse-mode autograd, KV-cached transformers, inference serving, and fine-tuning pipelines—and write hop-by-hop deep dives on what happens under the hood.
+    </p>
+    <p style="font-size: 0.92rem; color: var(--text-muted);">
+      Find me on <a href={SOCIALS.x} target="_blank" rel="noopener noreferrer">X / Twitter</a>,{' '}
+      <a href={SOCIALS.github} target="_blank" rel="noopener noreferrer">GitHub</a>, or{' '}
+      <a href={SOCIALS.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>.
+    </p>
+  </section>
+
+  <section>
+    <h2 class="section-label">Writing</h2>
+    <ul class="post-list">
+      {posts.map((post) => (
+        <li class="post-item">
+          <div class="post-row">
+            <a class="post-title" href={`/blog/${post.id}`}>
+              {post.data.title}
+            </a>
+            <span class="post-date">
+              {post.data.pubDate.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+              })}
+            </span>
+          </div>
+          <p class="post-desc">{post.data.description}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="section-label">Projects</h2>
+    <div class="project-grid">
+      <a
+        class="project-card"
+        href="https://github.com/Sanskar6000/autograd-engine"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <div class="project-card-header">
+          <span class="project-name">autograd-engine</span>
+          <span class="badge badge-done">shipped</span>
+        </div>
+        <p class="post-desc">
+          From-scratch reverse-mode autograd &amp; neural network engine in pure Python/NumPy: dynamic DAG, broadcasting, matmul VJPs, im2col Conv2d, GELU, Momentum/Adam, and torch.autograd.gradcheck parity.
+        </p>
+        <div class="tag-row">
+          <span class="tag">Python</span>
+          <span class="tag">NumPy</span>
+          <span class="tag">PyTorch gradcheck</span>
+        </div>
+      </a>
+
+      <div class="project-card" style="cursor: default;">
+        <div class="project-card-header">
+          <span class="project-name">tiny-gpt-kv-cache</span>
+          <span class="badge">up next</span>
+        </div>
+        <p class="post-desc">
+          Decoder-only Transformer from scratch in PyTorch with explicit prefill, decode, and hand-rolled KV-cache memory profiling.
+        </p>
+      </div>
+
+      <div class="project-card" style="cursor: default;">
+        <div class="project-card-header">
+          <span class="project-name">inference-serving-engine</span>
+          <span class="badge">planned</span>
+        </div>
+        <p class="post-desc">
+          Async LLM inference server with continuous batching, prefix caching, LoRA adapter serving, and TTFT/throughput benchmarks.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
